@@ -46,3 +46,32 @@
         </tr>
     </tbody>
 </table>
+
+<div class="d-flex justify-content-between">
+
+    <!-- Left Side Pagination -->
+    <ul class="pagination">
+        <li class="page-item">
+            <a class="page-link" (click)="prev()" href="#">Previous</a>
+        </li>
+
+        <li class="page-item" [ngClass]="{'active':currentPage === page}" *ngFor="let page of getTotalPages">
+
+            <a class="page-link" href="#" (click)="changePage(page)">
+                {{page}}
+            </a>
+        </li>
+
+        <li class="page-item">
+            <a class="page-link" href="#" (click)="next()">Next</a>
+        </li>
+    </ul>
+
+    <!-- Right Side Pagination -->
+    <ul class="pagination">
+        <li class="page-item">
+            display records {{getPaginatedData.length}} out of {{tasks.length}}
+        </li>
+    </ul>
+
+</div>

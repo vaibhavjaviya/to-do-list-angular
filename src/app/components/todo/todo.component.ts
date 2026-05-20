@@ -29,8 +29,34 @@ export class TodoComponent implements OnInit {
   storage = new LocalStorage();
   filterTask: string = "";
   filteredTasks: Task[] = [];
+  currentPage: number = 1;
+  itemsPerPage: number = 5;
+
 
   constructor(private todoService: TodoService) { { } }
+
+  get getTotalPages(): number[] {
+    let totalPages = Math.ceil(this.tasks.length / this.itemsPerPage)
+    return Array.from({ length: totalPages }, (_, i) => i + 1)
+  }
+
+  get getPaginatedData(): Task[] {
+    let start = (this.currentPage - 1) * this.itemsPerPage
+    let end = (this.currentPage - 1) + this.itemsPerPage
+    return this.filteredTasks.slice(start, end);
+  }
+
+  prev() {
+    this.currentPage = -1
+  }
+
+  next() {
+    this.currentPage = + 1;
+  }
+
+  changePage(page: number) {
+    this.currentPage = page;
+  }
 
   ngOnInit(): void {
     this.getTasks();
