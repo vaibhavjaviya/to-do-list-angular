@@ -1,0 +1,48 @@
+<div class="row mb-2">
+    <div class="col-8">
+        <div class="mb-2 search-input">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" [(ngModel)]="filterTask" (input)="filterTasks()" name="search"
+                class="w-100 form-control border-black" placeholder="Search.." id="serachicon">
+        </div>
+    </div>
+    <div class="col-4">
+        <select class="form-select border-black" aria-label="Default select example" (change)="filterSelected($event)">
+            <option disabled selected>select filter</option>
+            <option value="all">All</option>
+            <option value="completed">Completed</option>
+        </select>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-9">
+        <input [(ngModel)]="task" type="text" class="w-100 form-control border-black" placeholder="Write Task">
+    </div>
+    <div class="col-3">
+        <button type="button" class="btn btn-primary w-100"
+            (click)="!isFromEdit ? addTask() : updateTask()">{{buttonText}}</button>
+    </div>
+</div>
+<table class="table table-hover table-bordered border-black">
+    <thead class="table-dark">
+        <tr>
+            <th scope="col" class="w-auto">Sr No.</th>
+            <th scope="col" class="w-75">Task</th>
+            <th scope="col" class="w-auto">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let task1 of filteredTasks">
+            <th scope="row">{{task1.id}}</th>
+            <td [ngClass]="{'line-through':task1.isCompleted}">{{task1.description}}</td>
+            <td class="d-flex gap-2">
+                <i class="bi bi-pencil-square text-primary pointer" (click)="editTask(task1.id)"></i>
+                <i class="bi bi-trash-fill text-danger pointer" (click)="deleteTask(task1.id)"></i>
+                <i *ngIf="!task1.isCompleted" class="bi bi-check-square-fill text-success pointer"
+                    (click)="markCompleted(task1.id, true)"></i>
+                <i *ngIf="task1.isCompleted" class="bi bi-x-square-fill text-danger pointer"
+                    (click)="markCompleted(task1.id, false)"></i>
+            </td>
+        </tr>
+    </tbody>
+</table>
